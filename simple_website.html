@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moje stránka — jednoduchý šablona</title>
+  <meta name="description" content="Jednoduchá moderní šablona (HTML/CSS/JS) — připravená k úpravám" />
+  <style>
+    /* Reset + základ */
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#7c3aed; --muted:#9aa4b2; --glass: rgba(255,255,255,0.03);
+      --radius:12px; --fw-regular: 400; --fw-bold:700;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: linear-gradient(180deg,#071021 0%,var(--bg) 100%); color:#e6eef8}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Hlavička */
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#071021}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{padding:8px 12px;border-radius:8px;font-weight:600;color:var(--muted)}
+    nav a:hover{background:var(--glass);color:#fff}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-top:36px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:var(--radius); padding:22px; box-shadow: 0 6px 18px rgba(2,6,23,0.6);}
+    h1{margin:0;font-size:36px;line-height:1.06}
+    p.lead{color:var(--muted);margin-top:12px}
+    .cta{display:inline-flex;gap:10px;margin-top:18px}
+    button{background:var(--accent);border:0;padding:10px 14px;border-radius:10px;color:#071021;font-weight:700;cursor:pointer}
+    .secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px}
+
+    /* Feature grid */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .feature{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));min-height:108px}
+    .feature h3{margin:0 0 8px 0}
+    .muted{color:var(--muted)}
+
+    /* Right column */
+    .profile{display:flex;flex-direction:column;gap:12px}
+    .avatar{width:100%;height:220px;border-radius:12px; background:linear-gradient(180deg,#0b1220,#071021);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px}
+    .mini{display:flex;gap:10px}
+    .stat{flex:1;padding:10px;border-radius:10px;background:var(--glass);text-align:center}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+    .thumb{height:110px;border-radius:10px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:42px;text-align:center;color:var(--muted);font-size:14px;padding:28px 0}
+
+    /* Responsivita */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      nav{display:none}
+      .features{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      h1{font-size:28px}
+    }
+
+    /* Jednoduchá animace */
+    .pulse{animation:pulse 3s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+    /* Formulář */
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    input:focus,textarea:focus{outline:2px solid rgba(124,58,237,0.18)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">MJ</div>
+        <div>
+          <div style="font-weight:700">Moje stránka</div>
+          <div class="muted" style="font-size:12px">Jednoduchá šablona — upravuj podle chuti</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Funkce</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#contact">Kontakt</a>
+        <a id="themeToggle" href="#">Přepnout</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="card">
+        <h1>Ahoj! Tady je tvůj nový web.</h1>
+        <p class="lead">Jednosouborová moderní šablona s HTML, CSS a JavaScriptem. Rychle upravitelná — stačí změnit texty, barvy nebo přidat své obrázky.</p>
+        <div class="cta">
+          <button id="showGallery">Zobraz galerii</button>
+          <button class="secondary" id="downloadBtn">Stáhnout jako HTML</button>
+        </div>
+
+        <div class="features" id="features" style="margin-top:20px">
+          <div class="feature">
+            <h3>Rychlé nasazení</h3>
+            <p class="muted">Stačí nahrát jeden soubor na hosting nebo GitHub Pages.</p>
+          </div>
+          <div class="feature">
+            <h3>Responsivní</h3>
+            <p class="muted">Vypadá dobře na mobilu i desktopu.</p>
+          </div>
+          <div class="feature">
+            <h3>Interaktivní</h3>
+            <p class="muted">Jednoduché JavaScript funkce pro lepší UX.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="profile card">
+        <div class="avatar">Tvoje fotka / obrázek</div>
+        <div class="mini">
+          <div class="stat">
+            <div style="font-weight:700">23K</div>
+            <div class="muted">návštěv</div>
+          </div>
+          <div class="stat">
+            <div style="font-weight:700">120</div>
+            <div class="muted">projekty</div>
+          </div>
+        </div>
+
+        <div style="margin-top:10px">
+          <strong>Kontakt</strong>
+          <div class="muted">email@example.com</div>
+        </div>
+
+        <div style="margin-top:6px">
+          <a class="secondary" href="#contact">Napsat zprávu</a>
+        </div>
+      </aside>
+    </main>
+
+    <section class="card" id="gallery">
+      <h2>Galerie</h2>
+      <p class="muted">Ukázkové náhledy — klikni pro zvětšení.</p>
+      <div class="gallery" id="galleryGrid">
+        <div class="thumb" data-src="https://picsum.photos/seed/1/800/600">Obrázek 1</div>
+        <div class="thumb" data-src="https://picsum.photos/seed/2/800/600">Obrázek 2</div>
+        <div class="thumb" data-src="https://picsum.photos/seed/3/800/600">Obrázek 3</div>
+        <div class="thumb" data-src="https://picsum.photos/seed/4/800/600">Obrázek 4</div>
+        <div class="thumb" data-src="https://picsum.photos/seed/5/800/600">Obrázek 5</div>
+        <div class="thumb" data-src="https://picsum.photos/seed/6/800/600">Obrázek 6</div>
+      </div>
+    </section>
+
+    <section class="card" id="contact" style="margin-top:18px">
+      <h2>Kontakt</h2>
+      <p class="muted">Pošli zprávu — ukázkové validace formuláře fungují jen na klientovi.</p>
+      <form id="contactForm">
+        <input id="name" placeholder="Tvé jméno" required />
+        <input id="email" type="email" placeholder="Email" required />
+        <textarea id="message" rows="4" placeholder="Zpráva" required></textarea>
+        <div style="display:flex;gap:8px">
+          <button type="submit">Odeslat</button>
+          <button type="button" class="secondary" id="clearForm">Vymazat</button>
+        </div>
+        <div id="formMsg" class="muted" style="margin-top:8px"></div>
+      </form>
+    </section>
+
+    <footer>
+      © " + new Date().getFullYear() + " — Tvoje stránka. Vytvořeno s šablonou.
+    </footer>
+  </div>
+
+  <script>
+    // Malé utility
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    // Theme toggle (pouze jednoduchý efekt invertu pro ukázku)
+    document.getElementById('themeToggle').addEventListener('click', (e)=>{
+      e.preventDefault(); document.documentElement.classList.toggle('light');
+      if(document.documentElement.classList.contains('light')){
+        document.documentElement.style.setProperty('--bg','#f8fafc');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--accent','#7c3aed');
+        document.documentElement.style.setProperty('--muted','#54595f');
+        document.documentElement.style.color='#071021';
+      } else {
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--accent');
+        document.documentElement.style.removeProperty('--muted');
+        document.documentElement.style.color='';
+      }
+    });
+
+    // Galerie: klik pro otevření v novém okně (jednoduché preview)
+    document.getElementById('galleryGrid').addEventListener('click', (e)=>{
+      const t = e.target.closest('.thumb');
+      if(!t) return;
+      const src = t.dataset.src || t.textContent;
+      window.open(src, '_blank');
+    });
+
+    // Odkaz "Zobraz galerii"
+    document.getElementById('showGallery').addEventListener('click', ()=>{
+      document.getElementById('gallery').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Stáhnout stránku jako HTML
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const html = '<!doctype html>' + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'moje-stranka.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // Formulář
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ formMsg.textContent = 'Vyplň prosím všechna pole.'; return; }
+      formMsg.textContent = 'Díky! Zpráva byla odeslána (lokálně).';
+      form.reset();
+    });
+    document.getElementById('clearForm').addEventListener('click', ()=>{ form.reset(); formMsg.textContent='Formulář vymazán.' });
+
+    // Vyplnění thumbs (lazy) — nahrazení textu obrázkem pro lepší vzhled
+    window.addEventListener('load', ()=>{
+      $$('.thumb').forEach(t=>{
+        const src = t.dataset.src;
+        if(!src) return;
+        const img = new Image(); img.src = src; img.alt = 'náhled'; img.style.width='100%'; img.style.height='100%'; img.style.objectFit='cover'; img.style.borderRadius='8px';
+        img.onload = ()=>{ t.innerHTML=''; t.appendChild(img) };
+      });
+    });
+  </script>
+</body>
+</html>
